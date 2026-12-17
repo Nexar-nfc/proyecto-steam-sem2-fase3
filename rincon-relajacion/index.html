@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="dia">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rincón de Relajación · Respira, descansa, vuelve a ti</title>
+  <meta name="description" content="Ejercicios de respiración guiada, prácticas de relajación y sonidos para calmar la mente.">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- Conexión con los otros archivos -->
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <!-- Enlace de salto: permite a usuarios de teclado y lectores de pantalla ir directo al contenido -->
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <!-- ===================== CABECERA ===================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#inicio">
+        <!-- Icono decorativo (aria-hidden): una hoja simple en SVG -->
+        <svg class="brand-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+          <path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M5 19c3-4 6-7 10-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>Rincón de Relajación</span>
+      </a>
+
+      <nav aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="#respiracion">Respiración</a></li>
+          <li><a href="#practicas">Prácticas</a></li>
+          <li><a href="#sonidos">Sonidos</a></li>
+          <li><a href="#multimedia">Multimedia</a></li>
+        </ul>
+      </nav>
+
+      <!-- aria-pressed indica si el modo noche está activo; el script lo actualiza -->
+      <button type="button" class="btn btn-ghost" id="btn-tema" aria-pressed="false">
+        <span aria-hidden="true">🌙</span> Modo noche
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ===================== PORTADA ===================== -->
+    <section id="inicio" class="hero" aria-labelledby="titulo-inicio">
+      <div class="hero-inner">
+        <p class="eyebrow">Un espacio para frenar un momento</p>
+        <h1 id="titulo-inicio">Respira. Suelta. Vuelve a ti.</h1>
+        <p class="hero-text">
+          Ejercicios de respiración guiada, prácticas breves de relajación y sonidos
+          suaves para bajar el ritmo, a tu manera y sin prisa.
+        </p>
+        <a class="btn btn-primary" href="#respiracion">Empezar a respirar</a>
+      </div>
+    </section>
+
+    <!-- ===================== RESPIRACIÓN GUIADA ===================== -->
+    <section id="respiracion" class="section" aria-labelledby="titulo-respiracion">
+      <div class="section-head">
+        <h2 id="titulo-respiracion">Respiración guiada</h2>
+        <p>Elige una técnica y sigue el círculo: crece cuando inhalas y se encoge cuando exhalas.</p>
+      </div>
+
+      <div class="breath-layout">
+
+        <!-- Panel de controles -->
+        <div class="card breath-controls">
+          <fieldset class="technique-picker">
+            <legend>Elige una técnica</legend>
+
+            <label class="technique-option">
+              <input type="radio" name="tecnica" value="coherente" checked>
+              <span class="technique-body">
+                <span class="technique-name">Respiración coherente</span>
+                <span class="technique-pattern">5 · 5</span>
+                <span class="technique-desc">Inhala 5 s y exhala 5 s. Ideal para empezar.</span>
+              </span>
+            </label>
+
+            <label class="technique-option">
+              <input type="radio" name="tecnica" value="caja">
+              <span class="technique-body">
+                <span class="technique-name">Respiración en caja</span>
+                <span class="technique-pattern">4 · 4 · 4 · 4</span>
+                <span class="technique-desc">Inhala, sostén, exhala y pausa, todo en 4 s. Aporta calma y foco.</span>
+              </span>
+            </label>
+
+            <label class="technique-option">
+              <input type="radio" name="tecnica" value="478">
+              <span class="technique-body">
+                <span class="technique-name">Técnica 4-7-8</span>
+                <span class="technique-pattern">4 · 7 · 8</span>
+                <span class="technique-desc">Exhalación larga para soltar tensión antes de dormir.</span>
+              </span>
+            </label>
+          </fieldset>
+
+          <div class="options-row">
+            <div class="field">
+              <label for="ciclos">Ciclos</label>
+              <select id="ciclos">
+                <option value="4">4 ciclos</option>
+                <option value="6" selected>6 ciclos</option>
+                <option value="10">10 ciclos</option>
+              </select>
+            </div>
+
+            <label class="check">
+              <input type="checkbox" id="senal-sonora">
+              <span>Señal sonora suave al cambiar de fase</span>
+            </label>
+          </div>
+
+          <div class="button-row">
+            <button type="button" class="btn btn-primary" id="btn-iniciar">Iniciar</button>
+            <button type="button" class="btn btn-secondary" id="btn-reiniciar">Reiniciar</button>
+          </div>
+
+          <p class="hint">Si sientes mareo, detén el ejercicio y respira con normalidad. Puedes acortar los tiempos a tu comodidad.</p>
+        </div>
+
+        <!-- Panel visual -->
+        <div class="card breath-visual">
+          <!-- Todo lo decorativo/animado va en aria-hidden; lo importante se anuncia en #breath-status -->
+          <div class="breath-stage">
+            <div class="breath-ring" aria-hidden="true"></div>
+            <div class="breath-circle" id="breath-circle" data-fase="reposo" data-nivel="vacio" aria-hidden="true"></div>
+            <div class="breath-text" aria-hidden="true">
+              <span class="breath-label" id="breath-label">Listo</span>
+              <span class="breath-count" id="breath-count">—</span>
+            </div>
+          </div>
+
+          <div class="breath-progress" aria-hidden="true"><span id="breath-progress-bar"></span></div>
+
+          <p class="breath-cycle" id="breath-cycle">Ciclo 0 de 6</p>
+
+          <!-- Región "viva": el lector de pantalla anuncia cada cambio de fase (no los segundos) -->
+          <p class="breath-status" id="breath-status" role="status" aria-live="polite">
+            Pulsa «Iniciar» cuando quieras comenzar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRÁCTICAS DE RELAJACIÓN ===================== -->
+    <section id="practicas" class="section" aria-labelledby="titulo-practicas">
+      <div class="section-head">
+        <h2 id="titulo-practicas">Prácticas de relajación</h2>
+        <p>Guías visuales paso a paso. Elige la que mejor encaje con tu momento.</p>
+      </div>
+
+      <div class="grid grid-practicas">
+
+        <article class="card practice">
+          <figure class="guide-figure">
+            <!-- RUTA: sustituye por tu ilustración real en assets/img/ -->
+            <img src="assets/img/relajacion-muscular.svg" width="640" height="480" loading="lazy"
+                 alt="Ilustración de una persona recostada con los músculos de las piernas y los hombros marcados en distintos colores, de tensos a relajados.">
+          </figure>
+          <h3>Relajación muscular progresiva</h3>
+          <p class="meta">≈ 10 min · Tumbado o sentado</p>
+          <ol>
+            <li>Acomódate y haz tres respiraciones lentas.</li>
+            <li>Tensa los pies 5 segundos al inhalar y suéltalos al exhalar.</li>
+            <li>Sube por pantorrillas, muslos, abdomen, manos, hombros y rostro.</li>
+            <li>Termina notando el contraste entre tensión y descanso.</li>
+          </ol>
+        </article>
+
+        <article class="card practice">
+          <figure class="guide-figure">
+            <!-- RUTA: sustituye por tu ilustración real en assets/img/ -->
+            <img src="assets/img/escaneo-corporal.svg" width="640" height="480" loading="lazy"
+                 alt="Silueta humana con una luz suave que recorre el cuerpo desde la cabeza hasta los pies.">
+          </figure>
+          <h3>Escaneo corporal</h3>
+          <p class="meta">≈ 8 min · Tumbado</p>
+          <ol>
+            <li>Cierra los ojos y lleva la atención a la coronilla.</li>
+            <li>Baja despacio: frente, mandíbula, cuello, pecho, vientre.</li>
+            <li>En cada zona, observa sin juzgar y suelta lo que puedas.</li>
+            <li>Termina en los pies y abre los ojos con calma.</li>
+          </ol>
+        </article>
+
+        <article class="card practice">
+          <figure class="guide-figure">
+            <!-- RUTA: sustituye por tu ilustración real en assets/img/ -->
+            <img src="assets/img/anclaje-5-4-3-2-1.svg" width="640" height="480" loading="lazy"
+                 alt="Cinco iconos en cuenta regresiva: ojo, mano, oreja, nariz y boca, que representan los cinco sentidos.">
+          </figure>
+          <h3>Anclaje 5-4-3-2-1</h3>
+          <p class="meta">≈ 3 min · En cualquier lugar</p>
+          <ol>
+            <li>Nombra <strong>5</strong> cosas que ves.</li>
+            <li>Toca o siente <strong>4</strong> cosas.</li>
+            <li>Escucha <strong>3</strong> sonidos.</li>
+            <li>Identifica <strong>2</strong> olores y <strong>1</strong> sabor.</li>
+          </ol>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================== SONIDOS AMBIENTE ===================== -->
+    <section id="sonidos" class="section" aria-labelledby="titulo-sonidos">
+      <div class="section-head">
+        <h2 id="titulo-sonidos">Sonidos para acompañarte</h2>
+        <p>Combina los que quieras y ajusta el volumen de cada uno.</p>
+      </div>
+
+      <div class="grid grid-sonidos">
+
+        <!-- data-src = ruta del archivo real; si no existe, el script genera un sonido de respaldo con Web Audio API -->
+        <article class="card sound-card" data-sonido="lluvia" data-nombre="lluvia" data-src="assets/audio/lluvia.mp3">
+          <h3>Lluvia suave</h3>
+          <p>Gotas constantes y tranquilas, como tras una ventana.</p>
+          <button type="button" class="btn btn-secondary sound-toggle">Reproducir lluvia</button>
+          <div class="field">
+            <label for="vol-lluvia">Volumen de la lluvia</label>
+            <input type="range" id="vol-lluvia" min="0" max="100" value="50">
+          </div>
+          <p class="sound-status" aria-live="polite"></p>
+        </article>
+
+        <article class="card sound-card" data-sonido="olas" data-nombre="olas" data-src="assets/audio/olas.mp3">
+          <h3>Olas del mar</h3>
+          <p>Un vaivén lento que invita a acompasar la respiración.</p>
+          <button type="button" class="btn btn-secondary sound-toggle">Reproducir olas</button>
+          <div class="field">
+            <label for="vol-olas">Volumen de las olas</label>
+            <input type="range" id="vol-olas" min="0" max="100" value="50">
+          </div>
+          <p class="sound-status" aria-live="polite"></p>
+        </article>
+
+        <article class="card sound-card" data-sonido="bosque" data-nombre="bosque" data-src="assets/audio/bosque.mp3">
+          <h3>Brisa en el bosque</h3>
+          <p>Viento entre las hojas y una atmósfera serena.</p>
+          <button type="button" class="btn btn-secondary sound-toggle">Reproducir bosque</button>
+          <div class="field">
+            <label for="vol-bosque">Volumen del bosque</label>
+            <input type="range" id="vol-bosque" min="0" max="100" value="50">
+          </div>
+          <p class="sound-status" aria-live="polite"></p>
+        </article>
+
+      </div>
+
+      <div class="center-row">
+        <button type="button" class="btn btn-ghost" id="btn-detener-sonidos">Detener todos los sonidos</button>
+      </div>
+    </section>
+
+    <!-- ===================== MULTIMEDIA ===================== -->
+    <section id="multimedia" class="section" aria-labelledby="titulo-multimedia">
+      <div class="section-head">
+        <h2 id="titulo-multimedia">Video y audio guiados</h2>
+        <p>Una meditación en video para empezar y un audio corto para antes de dormir.</p>
+      </div>
+
+      <div class="grid grid-media">
+
+        <!-- VIDEO -->
+        <figure class="card media-card">
+          <!-- RUTAS: video (H.264 + AAC) y portada. Para cambiarlos, reemplaza los archivos o edita estas rutas. -->
+          <video controls preload="metadata" playsinline
+                 poster="assets/img/video-poster.jpg"
+                 aria-describedby="desc-video">
+            <source src="assets/video/meditacion-principiantes.mp4" type="video/mp4">
+            <!-- SUBTÍTULOS (recomendado para accesibilidad): crea el archivo .vtt y quita estos comentarios
+            <track kind="captions" src="assets/video/meditacion-principiantes.es.vtt" srclang="es" label="Español" default>
+            -->
+            Tu navegador no admite video HTML5.
+            <a href="assets/video/meditacion-principiantes.mp4">Descarga el video aquí</a>.
+          </video>
+          <p class="media-aviso" role="status" hidden>
+            No se pudo cargar el video. Revisa que exista <code>assets/video/meditacion-principiantes.mp4</code>
+            y que sea un MP4 compatible (H.264 + AAC).
+          </p>
+          <figcaption id="desc-video">
+            <strong>Meditación para principiantes (6 min).</strong> Una práctica corta para empezar a meditar, acompañada de animación.
+          </figcaption>
+        </figure>
+
+        <!-- AUDIO + TRANSCRIPCIÓN -->
+        <div class="card media-card">
+          <h3>Dormirse rápido esta noche</h3>
+          <p class="meta">Audio · 2 min 19 s</p>
+          <!-- RUTA: audio MP3. Para cambiarlo, reemplaza el archivo o edita esta ruta. -->
+          <audio controls preload="metadata" aria-label="Audio para dormirse rápido esta noche, 2 minutos y 19 segundos">
+            <source src="assets/audio/dormirse-rapido.mp3" type="audio/mpeg">
+            Tu navegador no admite audio HTML5.
+            <a href="assets/audio/dormirse-rapido.mp3">Descarga el audio aquí</a>.
+          </audio>
+          <p class="media-aviso" role="status" hidden>
+            No se pudo cargar el audio. Revisa que exista <code>assets/audio/dormirse-rapido.mp3</code>.
+          </p>
+
+          <!-- TRANSCRIPCIÓN (recomendado para accesibilidad): pega aquí el texto real del audio y quita estos comentarios
+          <details class="transcript">
+            <summary>Ver transcripción</summary>
+            <p>Texto de tu audio…</p>
+          </details>
+          -->
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== PIE ===================== -->
+  <footer class="site-footer">
+    <p>Rincón de Relajación · <span id="anio"></span></p>
+    <p class="footer-note">
+      Este sitio ofrece ejercicios de bienestar general y no sustituye la atención médica o psicológica profesional.
+    </p>
+  </footer>
+
+</body>
+</html>

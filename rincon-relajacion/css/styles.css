@@ -1,0 +1,313 @@
+/* =====================================================================
+   styles.css · Rincón de Relajación
+   Índice: 1 Variables · 2 Base · 3 Componentes · 4 Secciones ·
+           5 Respiración · 6 Prácticas/Sonidos/Multimedia · 7 Pie ·
+           8 Responsive · 9 Movimiento reducido
+   ===================================================================== */
+
+/* ============ 1. VARIABLES (paleta suave, baja fatiga visual) ============ */
+:root {
+  color-scheme: light;
+  --fuente: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  /* Colores modo día */
+  --c-fondo: #f3f7f5;
+  --c-fondo-2: #e6efec;
+  --c-superficie: #ffffff;
+  --c-texto: #24343a;
+  --c-texto-suave: #52646a;
+  --c-primario: #3f6f6a;
+  --c-primario-hover: #335b57;
+  --c-sobre-primario: #ffffff;
+  --c-borde: #d3dfdb;
+  --c-foco: #5a4aa8;
+  --c-circulo-a: #bfe0d9;
+  --c-circulo-b: #8fc1b8;
+  --c-anillo: #a9c9c2;
+  --c-brillo: rgba(143, 193, 184, 0.45);
+
+  /* Medidas y efectos */
+  --radio: 20px;
+  --radio-sm: 12px;
+  --sombra: 0 10px 30px rgba(36, 52, 58, 0.08);
+  --ancho-max: 70rem;
+  --espacio: clamp(1rem, 2.5vw, 1.75rem);
+  --transicion: 250ms ease;
+}
+
+/* Colores modo noche (se activa con data-tema="noche" en <html>) */
+html[data-tema="noche"] {
+  color-scheme: dark;
+  --c-fondo: #131d1c;
+  --c-fondo-2: #192625;
+  --c-superficie: #1c2a29;
+  --c-texto: #e4eeec;
+  --c-texto-suave: #a8bcb8;
+  --c-primario: #8cc4bc;
+  --c-primario-hover: #a3d3cc;
+  --c-sobre-primario: #0f1f1d;
+  --c-borde: #2d4240;
+  --c-foco: #d2c8ff;
+  --c-circulo-a: #2a514d;
+  --c-circulo-b: #3b6f69;
+  --c-anillo: #3b6460;
+  --c-brillo: rgba(92, 160, 152, 0.3);
+  --sombra: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* ============ 2. BASE ============ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--c-texto);
+  background: var(--c-fondo);
+  transition: background-color var(--transicion), color var(--transicion);
+}
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; font-weight: 650; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); }
+h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+h3 { font-size: 1.25rem; }
+p  { margin: 0 0 1em; }
+ol { padding-left: 1.25rem; margin: 0; }
+li { margin-bottom: 0.4rem; }
+a  { color: var(--c-primario); }
+img, video { max-width: 100%; height: auto; display: block; }
+code { background: var(--c-fondo-2); padding: 0.1em 0.4em; border-radius: 6px; font-size: 0.92em; }
+
+/* Foco visible y consistente para teclado */
+:focus-visible {
+  outline: 3px solid var(--c-foco);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Texto solo para lectores de pantalla (clase de utilidad disponible) */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Enlace de salto: aparece solo al recibir foco */
+.skip-link {
+  position: absolute;
+  left: 1rem; top: -4rem;
+  background: var(--c-primario);
+  color: var(--c-sobre-primario);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radio-sm);
+  z-index: 100;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ============ 3. COMPONENTES REUTILIZABLES ============ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 44px;                 /* objetivo táctil cómodo */
+  padding: 0.65rem 1.4rem;
+  font: inherit; font-weight: 600;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--transicion), transform var(--transicion), border-color var(--transicion);
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--c-primario); color: var(--c-sobre-primario); }
+.btn-primary:hover { background: var(--c-primario-hover); }
+.btn-secondary { background: transparent; color: var(--c-primario); border-color: var(--c-primario); }
+.btn-secondary:hover { background: var(--c-fondo-2); }
+.btn-ghost { background: transparent; color: var(--c-texto); border-color: var(--c-borde); }
+.btn-ghost:hover { background: var(--c-fondo-2); }
+.btn-ghost[aria-pressed="true"] { background: var(--c-fondo-2); border-color: var(--c-primario); }
+
+.card {
+  background: var(--c-superficie);
+  border: 1px solid var(--c-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: var(--espacio);
+}
+
+.field { display: grid; gap: 0.35rem; }
+.field label { font-weight: 600; font-size: 0.95rem; }
+select {
+  font: inherit; color: var(--c-texto);
+  background: var(--c-superficie);
+  border: 2px solid var(--c-borde);
+  border-radius: var(--radio-sm);
+  padding: 0.5rem 0.75rem; min-height: 44px;
+}
+input[type="range"] { width: 100%; accent-color: var(--c-primario); min-height: 32px; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--c-primario); }
+
+.hint { font-size: 0.92rem; color: var(--c-texto-suave); margin: 1rem 0 0; }
+.meta { color: var(--c-texto-suave); font-size: 0.92rem; }
+
+/* ============ 4. CABECERA, PORTADA Y SECCIONES ============ */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--c-fondo);                                   /* respaldo */
+  background: color-mix(in srgb, var(--c-fondo) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--c-borde);
+}
+.header-inner {
+  max-width: var(--ancho-max); margin: 0 auto;
+  padding: 0.6rem var(--espacio);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1.25rem;
+}
+.brand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; color: var(--c-texto); text-decoration: none; }
+.brand-icon { color: var(--c-primario); }
+.nav-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0; padding: 0; }
+.nav-list li { margin: 0; }
+.nav-list a { color: var(--c-texto); text-decoration: none; padding: 0.4rem 0.2rem; border-bottom: 2px solid transparent; }
+.nav-list a:hover { border-bottom-color: var(--c-primario); }
+
+.hero {
+  padding: clamp(3rem, 9vw, 6rem) var(--espacio);
+  background:
+    radial-gradient(60rem 28rem at 15% -10%, var(--c-circulo-a), transparent 60%),
+    radial-gradient(50rem 24rem at 100% 0%, var(--c-fondo-2), transparent 60%);
+  text-align: center;
+}
+.hero-inner { max-width: 44rem; margin: 0 auto; }
+.eyebrow { font-size: 1rem; color: var(--c-texto-suave); font-weight: 600; margin-bottom: 0.75rem; }
+.hero-text { font-size: 1.15rem; color: var(--c-texto-suave); }
+
+.section { max-width: var(--ancho-max); margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) var(--espacio); scroll-margin-top: 5rem; }
+.section-head { max-width: 42rem; margin-bottom: 1.75rem; }
+.section-head p { color: var(--c-texto-suave); }
+
+.grid { display: grid; gap: var(--espacio); }
+.grid-practicas { grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr)); }
+.grid-sonidos   { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.grid-media     { grid-template-columns: 1fr; }
+.center-row     { display: flex; justify-content: center; margin-top: 1.5rem; }
+
+/* ============ 5. RESPIRACIÓN GUIADA ============ */
+.breath-layout { display: grid; gap: var(--espacio); grid-template-columns: 1fr; }
+
+/* Selector de técnica: radios ocultos visualmente pero accesibles */
+.technique-picker { border: 0; padding: 0; margin: 0 0 1.25rem; display: grid; gap: 0.7rem; min-width: 0; }
+.technique-picker legend { font-weight: 700; margin-bottom: 0.6rem; padding: 0; }
+.technique-option { position: relative; display: block; cursor: pointer; }
+.technique-option input {
+  position: absolute; opacity: 0; width: 1px; height: 1px;   /* sigue siendo enfocable */
+}
+.technique-body {
+  display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--c-borde);
+  border-radius: var(--radio-sm);
+  transition: border-color var(--transicion), background-color var(--transicion);
+}
+.technique-name { font-weight: 650; }
+.technique-pattern { font-variant-numeric: tabular-nums; color: var(--c-primario); font-weight: 700; }
+.technique-desc { grid-column: 1 / -1; font-size: 0.92rem; color: var(--c-texto-suave); }
+.technique-option:hover .technique-body { border-color: var(--c-primario); }
+.technique-option input:checked + .technique-body { border-color: var(--c-primario); background: var(--c-fondo-2); }
+.technique-option input:focus-visible + .technique-body { outline: 3px solid var(--c-foco); outline-offset: 3px; }
+
+.options-row { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem 1.5rem; margin-bottom: 1.25rem; }
+.check { display: inline-flex; align-items: center; gap: 0.6rem; cursor: pointer; font-size: 0.97rem; }
+.check input { width: 1.2rem; height: 1.2rem; }
+.button-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* Escenario visual */
+.breath-visual { text-align: center; }
+.breath-stage {
+  position: relative;
+  width: min(80vw, 20rem);
+  aspect-ratio: 1;
+  margin: 0.5rem auto 1.25rem;
+  display: grid; place-items: center;
+}
+.breath-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px dashed var(--c-anillo); }
+.breath-circle {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--c-circulo-a), var(--c-circulo-b));
+  box-shadow: 0 0 60px var(--c-brillo);
+  transform: scale(var(--escala, 0.55));           /* JS cambia --escala y transitionDuration */
+  transition: transform 800ms ease-in-out;
+  will-change: transform;
+}
+.breath-text { position: relative; display: grid; gap: 0.1rem; place-items: center; pointer-events: none; }
+.breath-label { font-size: clamp(1.3rem, 5vw, 1.7rem); font-weight: 700; }
+.breath-count { font-size: clamp(1.8rem, 7vw, 2.6rem); font-weight: 300; font-variant-numeric: tabular-nums; }
+
+.breath-progress { height: 0.5rem; background: var(--c-fondo-2); border-radius: 999px; overflow: hidden; }
+.breath-progress span { display: block; height: 100%; width: 0; background: var(--c-primario); transition: width 100ms linear; }
+.breath-cycle { margin: 0.9rem 0 0.25rem; font-weight: 650; color: var(--c-primario); }
+.breath-status { min-height: 3.2em; margin: 0; color: var(--c-texto-suave); }
+
+/* ============ 6. PRÁCTICAS · SONIDOS · MULTIMEDIA ============ */
+.practice { display: flex; flex-direction: column; }
+.guide-figure { margin: 0 0 1rem; border-radius: var(--radio-sm); overflow: hidden; background: var(--c-fondo-2); aspect-ratio: 4 / 3; }
+.guide-figure img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Recuadro que el script inserta si la imagen real aún no existe */
+.img-respaldo {
+  width: 100%; height: 100%;
+  display: grid; place-content: center; gap: 0.35rem; text-align: center; padding: 1rem;
+  background: linear-gradient(135deg, var(--c-circulo-a), var(--c-circulo-b));
+  color: var(--c-texto); font-weight: 600;
+}
+.img-respaldo small { font-weight: 400; word-break: break-all; }
+
+.sound-card { display: grid; gap: 0.9rem; align-content: start; }
+.sound-card p { margin: 0; color: var(--c-texto-suave); }
+.sound-card .btn { justify-self: start; }
+.sound-status { font-size: 0.88rem; min-height: 2.6em; }
+
+.media-card { margin: 0; display: grid; gap: 0.9rem; align-content: start; }
+.media-card video, .media-card audio { width: 100%; border-radius: var(--radio-sm); background: #000; }
+.media-card audio { background: transparent; }
+.media-card figcaption { color: var(--c-texto-suave); font-size: 0.95rem; }
+.media-aviso { margin: 0; padding: 0.6rem 0.9rem; border-radius: var(--radio-sm); background: var(--c-fondo-2); font-size: 0.92rem; }
+
+.transcript summary { cursor: pointer; font-weight: 650; color: var(--c-primario); padding: 0.3rem 0; }
+.transcript[open] summary { margin-bottom: 0.5rem; }
+
+/* ============ 7. PIE ============ */
+.site-footer {
+  text-align: center;
+  padding: 2rem var(--espacio) 3rem;
+  border-top: 1px solid var(--c-borde);
+  background: var(--c-fondo-2);
+  color: var(--c-texto-suave);
+}
+.site-footer p { margin: 0 auto 0.4rem; max-width: 40rem; }
+.footer-note { font-size: 0.9rem; }
+
+/* ============ 8. RESPONSIVE (mobile-first) ============ */
+@media (min-width: 56rem) {
+  .breath-layout { grid-template-columns: 1.05fr 0.95fr; align-items: start; }
+  .grid-media    { grid-template-columns: 1.3fr 1fr; align-items: start; }
+}
+@media (max-width: 36rem) {
+  /* En móvil la cabecera deja de ser fija para no quitar espacio de pantalla */
+  .site-header { position: static; }
+  .header-inner { justify-content: center; }
+  .nav-list { justify-content: center; }
+  .button-row .btn { flex: 1 1 100%; }
+}
+
+/* ============ 9. MOVIMIENTO REDUCIDO ============ */
+/* Quien prefiere menos animación ve el círculo estático; la fase se indica
+   con opacidad (data-nivel), con la etiqueta de texto y con la barra de progreso. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .breath-circle { transform: none; }
+  .breath-circle[data-nivel="vacio"] { opacity: 0.45; }
+}

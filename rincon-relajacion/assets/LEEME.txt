@@ -1,0 +1,14 @@
+RECURSOS DEL PROYECTO
+
+YA INCLUIDOS
+assets/video/meditacion-principiantes.mp4   Video "Meditación para Principiantes 6 Minutos" (H.264 + AAC, 720p)
+assets/audio/dormirse-rapido.mp3            Audio "Dormirse Rápido Esta Noche" (MP3, 2 min 19 s)
+assets/img/video-poster.jpg                 Portada del video (fotograma del propio video)
+assets/img/*.svg                            3 ilustraciones de ejemplo de las prácticas (puedes reemplazarlas por las tuyas)
+
+PENDIENTES (la página funciona sin ellos)
+assets/audio/lluvia.mp3, olas.mp3, bosque.mp3   Sonidos ambiente. Si faltan, la página genera un sonido sintético de respaldo.
+assets/video/meditacion-principiantes.es.vtt    Subtítulos del video (WebVTT). Luego descomenta la etiqueta <track> en index.html.
+Transcripción del audio                          Descomenta el bloque <details class="transcript"> en index.html y pega el texto.
+
+Si cambias el nombre de un archivo, actualiza también su ruta en index.html (y el atributo alt/aria-label si cambia el contenido).
